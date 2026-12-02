@@ -344,24 +344,62 @@ html.lxo-land .lx-card{opacity:1;transition:opacity 1s ease .8s}
 .lxo-q span{will-change:transform,opacity}
 .lxo.out .lxo-q span{filter:none!important}
 
-/* 상단 바 정렬 통일 (데스크톱) */
-@media(min-width:821px){
-.top .w{align-items:center}
-.top .mark{height:36px;line-height:1}
-.nav{gap:0;align-items:center;height:36px}
-.nav a{display:inline-flex;align-items:center;height:36px;line-height:1;padding:0 14px;font-size:14.5px}
-.nav a[href^="#pa-s"]:after{left:14px;right:14px;bottom:4px}
-.nav a.home,.nav a.totop{height:34px;padding:0 14px 0 11px;font-size:13.5px;border-radius:99px;margin:0}
-.nav a.home{margin-right:8px}
-.nav a.totop{margin-right:18px;position:relative}
-.nav a.totop:before{content:"";position:absolute;right:-18px;top:50%;width:1px;height:16px;margin-top:-8px;background:#ffffff26}
-.nav a.home svg,.nav a.totop svg{flex:none;display:block}
-}
+/* 진동 흐름 애니메이션 */
+.ovv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--gut);margin-top:var(--gut);padding:clamp(18px,2.4vw,32px);border:1px solid var(--rule);border-radius:22px;background:#433f4e}
+.ovv svg{display:block;width:100%;height:auto}
+.ovv-map{border-radius:14px;background:#3b3846}
+.ovv-n{font:700 11px var(--font);text-anchor:middle;fill:#18161D}
+.ovv-s{font:600 11px var(--font);fill:#C7B5F4;opacity:.8}
+.ovv-d{font:700 14px var(--font);fill:#F3F0F8}
+.ovv-ring{display:flex;flex-direction:column;justify-content:center;gap:18px}
+.ovv-cap{display:flex;flex-direction:column;gap:6px;margin:0}
+.ovv-cap b{font-size:clamp(18px,1.6vw,22px);font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.ovv-cap span{font-size:15px;color:var(--sub)}
+@media(max-width:800px){.ovv{grid-template-columns:1fr}}
 
-/* 모바일 보정 (PC 레이아웃 영향 없음) */
-@media(max-width:600px){
-.xp-l em{white-space:normal;max-width:9.5em;line-height:1.35}
-.xp-l span{font-size:12.5px}
-.xp-stage{overflow:hidden}
-body{overflow-x:clip}
-}
+/* 영상 캡션 크기 줄임 */
+.vcap-t{font-size:max(26px,calc(44px * var(--k)))!important}
+.vcap-s{font-size:max(17px,calc(28px * var(--k)))!important}
+
+/* 캡션: 번호·제목 작게, 설명 크게 */
+.vcap-t{font-size:max(22px,calc(34px * var(--k)))!important}
+.vcap-s{font-size:max(18px,calc(32px * var(--k)))!important;font-weight:500!important}
+
+/* 1인칭 손 큐 */
+.lx-ring .lx-hand{width:150px;height:auto;align-self:center;overflow:visible}
+.hd-skin rect,.hd-skin path{fill:#d9cfc7;stroke:#b9aea6;stroke-width:1}
+.hd-top{fill:#f3f0f8}.hd-led{fill:#8d85a0}
+.hd-loop{fill:#f3f0f8;opacity:.9}
+.hd-band{fill:#8d85a0;transform-box:fill-box;transform-origin:center;transition:fill .2s}
+.hd-arr path{fill:none;stroke:#c7b5f4;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.hd-t{font:600 10px var(--font);fill:#ffffffb0;text-anchor:middle}
+.lx-hand.onL .hdM .hd-band,.lx-hand.onR .hdI .hd-band{fill:#c7b5f4;animation:hdsq .5s ease-in-out infinite}
+.lx-hand.onL .hdM,.lx-hand.onR .hdI{animation:hdbz .12s linear infinite}
+.lx-hand.onL .hd-led,.lx-hand.onR .hd-led{fill:#c7b5f4}
+.lx-hand.onL:not(.onR) .arL,.lx-hand.onR:not(.onL) .arR{opacity:1;animation:hdar .9s ease-in-out infinite}
+@keyframes hdsq{50%{transform:scaleX(.82)}}
+@keyframes hdbz{25%{transform:translateX(.6px)}75%{transform:translateX(-.6px)}}
+@keyframes hdar{50%{opacity:.35}}
+.hd-cue{margin:0;font-size:14px;font-weight:700;color:#c7b5f4;line-height:1.4}
+.hd-btns{display:flex;flex-direction:column;gap:8px}
+.lx-ring .hd-btns button{height:44px;font-size:14px}
+.lx-ring #lxShare{background:#ffffff1f;color:#f3f0f8}
+.lx-ring #lxShare.on{background:#ee86a8;color:#18161d}
+.lx-ring{width:clamp(200px,18vw,240px)}
+.lx-ring .lx-hand{width:176px}
+.hd-t{font-size:11px;fill:#5b5468;font-weight:700}
+.lx-ring .hd-btns button{box-shadow:none!important}
+
+/* 사용 동작 4단계 카드 */
+.ovx-flow.ovx4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ovx4 .ovx-t svg{display:block;width:100%;max-width:150px;height:auto;margin:0 auto}
+.ovx4 .ovx-l{font-size:14px}
+@media(max-width:800px){.ovx-flow.ovx4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ovv-fl{font:700 12px var(--font);fill:#5b5468;text-anchor:middle}
+.ovx-flow.ovx3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ovx3 .ovx-t svg{display:block;width:100%;max-width:150px;height:auto;margin:0 auto}
+.ovx3 .ovx-ic2{display:flex;justify-content:center;gap:4px}
+.ovx3 .ovx-ic2 svg{max-width:120px}
+.ovx3 .ovx-l{font-size:14px}
+@media(max-width:800px){.ovx-flow.ovx3{grid-template-columns:1fr}}
+.ovv-fl{font:600 11px var(--font);fill:#ffffff;opacity:.38}

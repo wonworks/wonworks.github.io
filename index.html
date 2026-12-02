@@ -40,7 +40,16 @@ if(location.protocol==="file:"){document.write('<script src="models/3D-01_echo-r
       <div class="lx-tr"><dl><div><dt>B와의 거리</dt><dd><b id="lxD">1.4</b>m</dd></div><div><dt>혼잡도</dt><dd><b id="lxC">1.3</b>명/㎡</dd></div></dl></div>
       <p class="lx-tm" id="lxTm" hidden>20.0</p>
       <p class="lx-msg" id="lxMsg" role="status" aria-live="polite"></p>
-      <div class="lx-ring" id="lxRing" hidden><svg class="lx-ri lx-hp" viewBox="0 0 132 62" aria-hidden="true"><g class="hp-w"><path d="M4 22q-4 9 0 18M128 22q4 9 0 18"/><path class="w2" d="M-3 15q-7 16 0 32M135 15q7 16 0 32"/></g><g class="hp-b"><rect x="10" y="6" width="112" height="12" rx="6" class="hp-top"/><path class="hp-l" d="M18 16v18a14 14 0 0 0 28 0V16M86 16v18a14 14 0 0 0 28 0V16"/><circle class="hp-f" cx="32" cy="33" r="8"/><circle class="hp-f" cx="100" cy="33" r="8"/><rect class="hp-band" x="21" y="43" width="22" height="4" rx="2"/><rect class="hp-band" x="89" y="43" width="22" height="4" rx="2"/><rect class="hp-r" x="23" y="40" width="18" height="3" rx="1.5"/><rect class="hp-r" x="91" y="40" width="18" height="3" rx="1.5"/></g></svg><p class="hp-k"><b class="k1">진동</b><b class="k2">조임</b></p><span id="lxRt"></span><button type="button" id="lxCall">쓸어서 부르기</button></div>
+      <div class="lx-ring" id="lxRing" hidden><svg class="lx-hand" id="lxHand" viewBox="0 0 160 176" aria-hidden="true">
+<g class="hd-skin"><rect x="22" y="40" width="20" height="74" rx="10"/><rect x="46" y="18" width="21" height="96" rx="10.5"/><rect x="70" y="8" width="22" height="106" rx="11"/><rect x="96" y="16" width="22" height="98" rx="11"/>
+<path d="M118 112 q22 -6 30 -34 q4 -12 -6 -14 q-8 -1 -12 10 q-6 18 -16 22z"/><path d="M20 98 h100 q8 0 8 10 v40 q0 24 -24 24 h-60 q-24 0 -24 -24 v-40 q0 -10 0 -10z"/></g>
+<g class="hd-arr"><path class="arL" d="M10 70 l-8 8 l8 8"/><path class="arR" d="M150 64 l8 8 l-8 8"/></g>
+<g class="hd-ring"><rect class="hd-top" x="64" y="66" width="60" height="10" rx="5"/><rect class="hd-led" x="98" y="69" width="14" height="4" rx="2"/>
+<g class="hdM"><rect class="hd-loop" x="68" y="76" width="26" height="18" rx="6"/><rect class="hd-band" x="71" y="86" width="20" height="6" rx="3"/></g>
+<g class="hdI"><rect class="hd-loop" x="94" y="76" width="26" height="18" rx="6"/><rect class="hd-band" x="97" y="86" width="20" height="6" rx="3"/></g></g>
+<text x="81" y="110" class="hd-t">중지</text><text x="107" y="110" class="hd-t">검지</text></svg>
+<p class="hd-cue" id="lxHandT">조이는 손가락 쪽으로 가세요</p><span id="lxRt"></span>
+<div class="hd-btns"><button type="button" id="lxCall">부르기 · 쓸기 / 탭 두 번</button></div></div>
       <p class="lx-how" id="lxHow" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="cur" d="M5 3l10 6.2-4.4 1.1L8.4 15z"/><path class="fin" d="M8 10V4.6a1.4 1.4 0 0 1 2.8 0V9m0-1a1.4 1.4 0 0 1 2.8 0v1m0 0a1.4 1.4 0 0 1 2.8 0v2.6c0 3-2 5-5 5h-.6c-1.7 0-3-.7-4-2L4.4 12a1.3 1.3 0 0 1 2-1.7L8 12"/></svg><span id="lxHowT"></span></p>
     </div>
     <div class="lx-card" id="lxCard" role="dialog" aria-live="polite"></div>
@@ -85,24 +94,37 @@ if(location.protocol==="file:"){document.write('<script src="models/3D-01_echo-r
   <section class="sec" id="pa-s1"><header class="sec-h"><span class="n">01</span><h2>제품 개요</h2></header><div class="sec-b"><div class="ovg">
   <p class="lead" data-r="1">떨어져도,<br>손끝으로 서로를 느낍니다.</p>
   <div class="ovx" data-r="2">
-    <div class="ovx-flow" role="list" aria-label="작동 순서">
-      <button type="button" class="ovx-t act" role="listitem"><svg viewBox="24 30 192 86" width="240" height="108" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="a1L ra"><text class="ab a" x="70" y="45" text-anchor="middle" stroke="none" font-size="11" font-weight="700">A</text><rect class="" x="50" y="52" width="40" height="16" rx="8"/><rect x="62" y="57" width="16" height="6" rx="3" fill="currentColor" stroke="none" opacity=".5"/></g><g class="a1R rb"><text class="ab b" x="170" y="45" text-anchor="middle" stroke="none" font-size="11" font-weight="700">B</text><rect class="" x="150" y="52" width="40" height="16" rx="8"/><rect x="162" y="57" width="16" height="6" rx="3" fill="currentColor" stroke="none" opacity=".5"/></g><path class="a1D" d="M96 60H144" stroke-dasharray="4 6"/><g class="a1M" stroke-width="1.4" opacity=".7"><path d="M50 88V96M190 88V96M50 92H190"/></g><text class="a1T" x="120" y="112" text-anchor="middle" fill="currentColor" stroke="none" font-size="13" font-weight="600">5 m</text></svg><span class="ovx-l"><i>01</i>5m 넘게 멀어지면</span></button>
-      <button type="button" class="ovx-t" role="listitem"><svg viewBox="24 30 192 86" width="240" height="108" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ra"><text class="ab a" x="70" y="45" text-anchor="middle" stroke="none" font-size="11" font-weight="700">A</text></g><g class="a2S ra"><rect class="" x="50" y="52" width="40" height="16" rx="8"/></g><g class="rb"><text class="ab b" x="170" y="45" text-anchor="middle" stroke="none" font-size="11" font-weight="700">B</text></g><g class="a2S b rb"><rect class="" x="150" y="52" width="40" height="16" rx="8"/></g><g class="a2W"><path d="M40 46q-8 14 0 28M200 46q8 14 0 28"/><path class="w2" d="M30 38q-13 22 0 44M210 38q13 22 0 44"/><path d="M110 50q5 10 0 20M130 50q-5 10 0 20"/></g></svg><span class="ovx-l"><i>02</i>두 링이 동시에 울림</span></button>
-      <button type="button" class="ovx-t" role="listitem"><svg viewBox="24 30 192 86" width="240" height="108" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ra"><text class="ab a" x="52" y="45" text-anchor="middle" stroke="none" font-size="11" font-weight="700">A</text><rect class="" x="32" y="52" width="40" height="16" rx="8"/></g><g class="a3C"><path class="c1" d="M92 50l10 10-10 10"/><path class="c2" d="M118 50l10 10-10 10"/><path class="c3" d="M144 50l10 10-10 10"/></g><g class="rb"><text class="ab b" x="196" y="45" text-anchor="middle" stroke="none" font-size="11" font-weight="700">B</text><circle cx="196" cy="60" r="9"/><circle class="a3P" cx="196" cy="60" r="9"/></g></svg><span class="ovx-l"><i>03</i>상대 쪽으로 흐르는 진동</span></button>
-    </div>
+    <div class="ovx-flow ovx3" role="list" aria-label="사용 동작"><button type="button" class="ovx-t act" role="listitem" data-k="0"><svg viewBox="0 0 120 60" aria-hidden="true"><rect x="22" y="14" width="76" height="26" rx="13" fill="none" stroke="#C7B5F4" stroke-width="3"/><circle cx="60" cy="27" r="7" fill="#8d85a0"/><path d="M60 52v-8M54 48l6-5 6 5" stroke="#C7B5F4" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M8 18q-5 9 0 18M112 18q5 9 0 18" stroke="#C7B5F4" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".6"/></svg><span class="ovx-l"><i>01</i>진동 · 조임</span></button><button type="button" class="ovx-t" role="listitem" data-k="1"><span class="ovx-ic2"><svg viewBox="0 0 120 60" aria-hidden="true"><rect x="16" y="22" width="88" height="12" rx="6" fill="#625c6f"/><circle cx="34" cy="28" r="7" fill="#F3F0F8"/><path d="M48 28h40M82 22l8 6-8 6" stroke="#C7B5F4" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 120 60" aria-hidden="true"><rect x="16" y="22" width="88" height="12" rx="6" fill="#625c6f"/><circle cx="60" cy="28" r="6" fill="#F3F0F8"/><circle cx="60" cy="28" r="13" fill="none" stroke="#C7B5F4" stroke-width="2"/><circle cx="60" cy="28" r="21" fill="none" stroke="#C7B5F4" stroke-width="1.5" opacity=".5"/></svg></span><span class="ovx-l"><i>02</i>부르기 · 쓸기 / 탭 두 번</span></button><button type="button" class="ovx-t" role="listitem" data-k="2"><svg viewBox="0 0 120 60" aria-hidden="true"><rect x="16" y="34" width="88" height="12" rx="6" fill="#625c6f"/><rect x="92" y="37" width="8" height="5" rx="2.5" fill="#4f4a5c"/><path d="M14 30 Q14 12 34 12 H88 Q106 12 106 30 V34 H14Z" fill="#d9cfc7" opacity=".7"/><path d="M60 2v6M55 5l5 4 5-4" stroke="#C7B5F4" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ovx-l"><i>03</i>오므리기 · 연결 해제</span></button></div>
+    <figure class="ovv" aria-label="진동이 흐르는 방식 애니메이션">
+      <svg class="ovv-map" viewBox="0 0 400 300" aria-hidden="true">
+        <defs><radialGradient id="ovvG"><stop offset="0" stop-color="#C7B5F4" stop-opacity=".55"/><stop offset="1" stop-color="#C7B5F4" stop-opacity="0"/></radialGradient></defs>
+        <g class="ovv-grid"></g>
+        <circle id="ovvR5" cx="0" cy="0" r="92" fill="none" stroke="#C7B5F4" stroke-opacity=".35" stroke-dasharray="4 6"/>
+        <text id="ovvR5t" x="0" y="0" class="ovv-s">5m</text>
+        <line id="ovvLn" stroke="#C7B5F4" stroke-opacity=".5" stroke-width="1.5"/>
+        <text id="ovvD" class="ovv-d">0.0m</text>
+        <g id="ovvA"><circle class="ovv-pa" r="0" fill="url(#ovvG)"/><circle r="9" fill="#F3F0F8"/><text y="4" class="ovv-n">A</text></g>
+        <g id="ovvB"><circle class="ovv-pa" r="0" fill="url(#ovvG)"/><circle r="9" fill="#C7B5F4"/><text y="4" class="ovv-n" fill="#18161D">B</text></g>
+      </svg>
+      <div class="ovv-ring">
+        <svg viewBox="0 0 400 220" aria-hidden="true"><g id="ovvRing"></g><path id="ovvArr" d="" fill="#C7B5F4"/></svg>
+        <p class="ovv-cap"><b id="ovvCapT">진동 · 조임</b><span id="ovvCapS">B가 있는 쪽 손가락이 조입니다</span></p>
+      </div>
+    </figure>
     <ul class="ovx-keys">
       <li tabindex="0" data-tip="두 손가락, 빈 손바닥"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="7" rx="3.5"/><path d="M8 14v6M16 14v6"/></svg>손은 그대로</li>
       <li tabindex="0" data-tip="AI는 알림만"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></svg>판단은 사람이</li>
       <li tabindex="0" data-tip="연인 · 친구 · 가족 · 조부모와 손주"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M2.5 20c0-3.5 2.6-5.6 6-5.6s6 2.1 6 5.6M14 15.2c.8-.3 1.6-.4 2.5-.4 2.9 0 5 1.8 5 5.2"/></svg>함께 쓰는 사람</li>
     </ul>
-    <script>(()=>{const T=[...document.querySelectorAll(".ovx-t")];if(!T.length)return;let i=0,hold=!1,tm=0,vis=!1;const set=k=>{T.forEach((t,j)=>t.classList.toggle("act",j===k)),i=k},loop=()=>{clearTimeout(tm),vis&&(tm=setTimeout(()=>{hold||set((i+1)%T.length),loop()},2800))};T.forEach((t,k)=>{t.addEventListener("pointerenter",()=>{hold=!0,set(k)}),t.addEventListener("pointerleave",()=>{hold=!1}),t.addEventListener("focus",()=>{hold=!0,set(k)}),t.addEventListener("blur",()=>{hold=!1}),t.addEventListener("click",()=>{set(k),t.classList.remove("rp"),void t.offsetWidth,t.classList.add("rp")})});"IntersectionObserver"in window?new IntersectionObserver(e=>e.forEach(x=>{vis=x.isIntersecting,loop()}),{threshold:.3}).observe(document.querySelector(".ovx")):(vis=!0,loop())})();</script>
+<script src="js/product-03-ovv.js"></script>
+    
   </div>
   </div></div></section>
   <section class="sec" id="pa-s2"><header class="sec-h"><span class="n">02</span><h2>제품 체험</h2></header><div class="sec-b"><p class="lead" data-r="1">세 가지 손동작이면 됩니다.</p>
   <div class="exp" data-r="2">
     <div class="scn" id="pv"><span class="chip" id="chip">함께 걷기</span><div class="sxc" style="position:absolute;inset:0"><canvas aria-label="Echo Ring 사용 장면 3D. 마우스를 움직이면 시점이 바뀝니다"></canvas></div></div>
     <div class="ctl">
-      <dl class="ges"><div><dt>조이기</dt><dd>와이어가 감겨 밴드가 조임</dd></div><div><dt>느끼기</dt><dd>상대 쪽으로 흐르는 진동</dd></div><div><dt>쓸기</dt><dd>윗면을 쓸어 부르기</dd></div><div><dt>오므리기</dt><dd>만나면 신호 끝내기</dd></div></dl>
+      <dl class="ges"><div><dt>진동 · 조임</dt><dd>검지면 오른쪽, 중지면 왼쪽</dd></div><div><dt>부르기</dt><dd>쓸거나 탭 두 번</dd></div><div><dt>오므리기</dt><dd>윗면을 덮으면 해제</dd></div></dl>
       <ol class="scrub" id="xs" aria-label="장면 이동"><li><button type="button" aria-label="1. 함께 걷기">1</button></li><li><button type="button" aria-label="2. 감지 · 조임">2</button></li><li><button type="button" aria-label="3. 방향">3</button></li><li><button type="button" aria-label="4. 부르고 대답하기">4</button></li><li><button type="button" aria-label="5. 다시 함께">5</button></li></ol>
       <div class="acts"><button type="button" class="btn pri" id="go">재생</button><button type="button" class="btn line" id="rst">처음으로</button></div>
     </div></div></div></section>
@@ -197,5 +219,10 @@ cv.addEventListener("pointerdown",function(e){if(T||e.pointerType!=="mouse"||!lx
 ht.textContent="클릭 없이 움직이기만";hw.classList.remove("poke");void hw.offsetWidth;hw.classList.add("poke");
 clearTimeout(tm);tm=setTimeout(function(){ht.textContent=base;hw.classList.remove("poke")},2200)});})();</script>
 <script>(function(){var x=document.querySelector(".lx");if(!x)return;x.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;var r=x.getBoundingClientRect();x.style.setProperty("--mx",(e.clientX-r.left)+"px");x.style.setProperty("--my",(e.clientY-r.top)+"px");x.classList.add("ptr")});x.addEventListener("pointerleave",function(){x.classList.remove("ptr")})})();</script>
+<script>(()=>{const H=document.getElementById("lxHand"),T=document.getElementById("lxHandT"),R=document.getElementById("lxRing"),cv=document.getElementById("lxCv"),sh=document.getElementById("lxShare");if(!H)return;let last="";
+const tick=()=>{if(!R.hidden){const dx=window.__lxDx||0,dy=window.__lxDy||0,ang=Math.atan2(dx,-dy)*180/Math.PI;let s=Math.abs(ang)<25?"F":ang>0?"R":"L";if(Math.abs(ang)>155)s=dx>=0?"R":"L";
+ if(s!==last){last=s;H.classList.toggle("onL",s==="L"||s==="F");H.classList.toggle("onR",s==="R"||s==="F");T.textContent=s==="R"?"검지(오른쪽)가 조여요 → 오른쪽으로":s==="L"?"중지(왼쪽)가 조여요 → 왼쪽으로":"두 손가락이 같이 조여요 → 앞으로"}}requestAnimationFrame(tick)};requestAnimationFrame(tick);
+const share=()=>{const c=document.getElementById("lxCall");c&&c.click()};
+let lt=0;cv&&cv.addEventListener("pointerup",e=>{if(R.hidden)return;const n=performance.now();if(n-lt<320){share();lt=0}else lt=n});})();</script>
 </body>
 </html>
