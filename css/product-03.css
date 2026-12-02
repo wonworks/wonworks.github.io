@@ -343,3 +343,17 @@ html.lxo-on .lx-card{opacity:0}
 html.lxo-land .lx-card{opacity:1;transition:opacity 1s ease .8s}
 .lxo-q span{will-change:transform,opacity}
 .lxo.out .lxo-q span{filter:none!important}
+
+/* 상단 바 정렬 통일 (데스크톱) */
+@media(min-width:821px){
+.top .w{align-items:center}
+.top .mark{height:36px;line-height:1}
+.nav{gap:0;align-items:center;height:36px}
+.nav a{display:inline-flex;align-items:center;height:36px;line-height:1;padding:0 14px;font-size:14.5px}
+.nav a[href^="#pa-s"]:after{left:14px;right:14px;bottom:4px}
+.nav a.home,.nav a.totop{height:34px;padding:0 14px 0 11px;font-size:13.5px;border-radius:99px;margin:0}
+.nav a.home{margin-right:8px}
+.nav a.totop{margin-right:18px;position:relative}
+.nav a.totop:before{content:"";position:absolute;right:-18px;top:50%;width:1px;height:16px;margin-top:-8px;background:#ffffff26}
+.nav a.home svg,.nav a.totop svg{flex:none;display:block}
+}
