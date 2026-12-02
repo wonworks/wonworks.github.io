@@ -357,3 +357,11 @@ html.lxo-land .lx-card{opacity:1;transition:opacity 1s ease .8s}
 .nav a.totop:before{content:"";position:absolute;right:-18px;top:50%;width:1px;height:16px;margin-top:-8px;background:#ffffff26}
 .nav a.home svg,.nav a.totop svg{flex:none;display:block}
 }
+
+/* 모바일 보정 (PC 레이아웃 영향 없음) */
+@media(max-width:600px){
+.xp-l em{white-space:normal;max-width:9.5em;line-height:1.35}
+.xp-l span{font-size:12.5px}
+.xp-stage{overflow:hidden}
+body{overflow-x:clip}
+}

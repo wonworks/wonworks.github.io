@@ -127,12 +127,20 @@
     if (xa <= 0.995) prims.forEach(function (q) { if (q.g === 0) drawP(q, xa); });
     gl.depthMask(true); gl.disable(gl.BLEND);
     // labels follow their part
-    labels.forEach(function (el, k) {
+    var LP = labels.map(function (el, k) {
       var a = ANCH[k], o = OFF[k], w = [a[0] + o[0] * e, a[1] + o[1] * e, a[2] + o[2] * e];
       var c = [VP[0] * w[0] + VP[4] * w[1] + VP[8] * w[2] + VP[12], VP[1] * w[0] + VP[5] * w[1] + VP[9] * w[2] + VP[13], 0, VP[3] * w[0] + VP[7] * w[1] + VP[11] * w[2] + VP[15]];
       var x = (c[0] / c[3] * 0.5 + 0.5) * W, y = (1 - (c[1] / c[3] * 0.5 + 0.5)) * Hh;
-      el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
-      el.style.opacity = Math.max(0, Math.min(1, (e - 0.55) / 0.35 - k * 0.08)).toFixed(3);
+      var lw = el.offsetWidth; if (x + lw > W - 8) x = Math.max(8, W - 8 - lw);
+      return { el: el, k: k, x: x, y: y, h: el.offsetHeight };
+    });
+    if (W < 600) { // 좁은 화면: 라벨 겹침 방지
+      var srt = LP.slice().sort(function (m, n) { return m.y - n.y; });
+      for (var j = 1; j < srt.length; j++) { var pv = srt[j - 1], cu = srt[j], lim = pv.y + (pv.h + cu.h) / 2 + 6; if (cu.y < lim) cu.y = lim; }
+    }
+    LP.forEach(function (q) {
+      q.el.style.transform = "translate(" + q.x.toFixed(1) + "px," + q.y.toFixed(1) + "px)";
+      q.el.style.opacity = Math.max(0, Math.min(1, (e - 0.55) / 0.35 - q.k * 0.08)).toFixed(3);
     });
   }
   function loop() { if (vis) { draw(); requestAnimationFrame(loop); } }
