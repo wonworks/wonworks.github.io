@@ -2,13 +2,12 @@
 (function () {
   "use strict";
   var sec = document.getElementById("pa-sx"), cv = document.getElementById("xpCv");
-  if (!sec || !cv || !window.ER_GLB_B64) return;
+  if (!sec || !cv) return;
   var gl = cv.getContext("webgl2", { antialias: true, alpha: true, premultipliedAlpha: false });
   if (!gl) { sec.classList.add("nogl"); return; }
 
   // ---------- GLB ----------
-  var s = atob(window.ER_GLB_B64), u8 = new Uint8Array(s.length);
-  for (var i = 0; i < s.length; i++) u8[i] = s.charCodeAt(i);
+  function boot(u8) {
   var dv = new DataView(u8.buffer), jl = dv.getUint32(12, true);
   var J = JSON.parse(new TextDecoder().decode(u8.subarray(20, 20 + jl)));
   var binOff = 20 + jl + 8;
@@ -141,4 +140,14 @@
   addEventListener("scroll", prog_, { passive: true });
   addEventListener("resize", function () { size_(); prog_(); });
   window.__xp = { set: function (v) { p = v; need = true; draw(); }, view: function (v) { setView(v); } };
+  }
+  // 오프라인(file://)은 내장본, 온라인은 GLB 파일을 구조 섹션 근처에서 불러옴
+  if (window.ER_GLB_B64) {
+    var s = atob(window.ER_GLB_B64), a = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+    boot(a);
+  } else {
+    var go = function () { fetch("models/3D-01_echo-ring.glb").then(function (r) { return r.arrayBuffer(); }).then(function (b) { boot(new Uint8Array(b)); }); };
+    if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: "1200px 0px" }); io.observe(sec); } else go();
+  }
 })();
