@@ -403,3 +403,45 @@ html.lxo-land .lx-card{opacity:1;transition:opacity 1s ease .8s}
 .ovx3 .ovx-l{font-size:14px}
 @media(max-width:800px){.ovx-flow.ovx3{grid-template-columns:1fr}}
 .ovv-fl{font:600 11px var(--font);fill:#ffffff;opacity:.38}
+
+/* 시작 화면 잠금: 다 읽은 뒤에만 넘어감 */
+.lxo{cursor:default}
+.lxo.ready{cursor:pointer}
+.lxo-go{margin:34px 0 0;font-size:13px;font-weight:600;letter-spacing:.02em;color:#c7b5f4;opacity:0;transition:opacity .8s ease}
+.lxo.ready .lxo-go{opacity:.85;animation:lxogo 1.6s ease-in-out infinite}
+.lxo.out .lxo-go{opacity:0!important;animation:none}
+@keyframes lxogo{50%{opacity:.35}}
+
+/* 상황 제목 + 설명 + 기능 칩 */
+.ovx3 .ovx-l{font-size:17px;font-weight:700}
+.ovx3 .ovx-d{display:block;margin-top:8px;font-size:13.5px;line-height:1.5;color:var(--sub)}
+.ovx3 .ovx-f{display:inline-block;margin-top:12px;padding:4px 10px;border-radius:99px;background:#ffffff12;border:1px solid #ffffff1a;font-size:12px;font-weight:600;color:#c7b5f4}
+.ovx3 .ovx-t.act .ovx-f{background:#c7b5f429;border-color:#c7b5f466}
+.ovx3 .ovx-t>svg,.ovx3 .ovx-ic2{height:64px;display:flex;align-items:center;justify-content:center}
+.ovx3 .ovx-t>svg{width:100%;max-width:150px;margin:0 auto}
+.ovx3 .ovx-ic2 svg{height:64px;width:auto}
+.ovx3 .ovx-l{margin-top:16px}
+
+/* 사용 장면 동작 목록: 왼쪽 상황, 오른쪽 기능 설명 */
+dl.ges dd b{display:block;margin-bottom:3px;font-size:13px;font-weight:700;color:#c7b5f4}
+.ovx3 .ovx-l{font-size:16px}
+.ovx3 .ovx-d{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ovx3 .ovx-t{display:flex;flex-direction:column;align-items:flex-start;transform:none!important}
+.ovx3 .ovx-t>svg,.ovx3 .ovx-ic2{align-self:stretch}
+.ovx3 .ovx-t{align-items:center;text-align:center}
+.ovx3 .ovx-l{justify-content:center}
+.ovx3 .ovx-d{max-width:100%}
+dl.ges dd{white-space:nowrap}
+dl.ges dd b{display:inline;margin:0 8px 0 0;font-size:inherit}
+.lxo-c span{white-space:nowrap}
+@media(max-width:600px){.lxo-c span{white-space:normal}}
+/* custom scrollbar */
+html{scrollbar-color:auto;scrollbar-width:auto}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#3f3b4a}
+::-webkit-scrollbar-thumb{background:#7d7495;border-radius:99px;border:3px solid #3f3b4a;min-height:48px;transition:background .2s}
+::-webkit-scrollbar-thumb:hover{background:#c7b5f4}
+::-webkit-scrollbar-thumb:active{background:#d9ccf8}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+::-webkit-scrollbar-corner{background:#3f3b4a}
+@supports (-moz-appearance:none){html{scrollbar-color:#7d7495 #3f3b4a;scrollbar-width:thin}}

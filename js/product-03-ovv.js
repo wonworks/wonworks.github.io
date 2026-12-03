@@ -17,13 +17,13 @@ const A=$("ovvA"),B=$("ovvB"),R5=$("ovvR5"),R5t=$("ovvR5t"),Ln=$("ovvLn"),D=$("o
 const ax=150,ay=160,S5=92;R5.setAttribute("cx",ax);R5.setAttribute("cy",ay);R5t.setAttribute("x",ax+S5*.72+4);R5t.setAttribute("y",ay-S5*.72);
 const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,cl=t=>Math.max(0,Math.min(1,t));
 const P=[0,.36,.56,.78,1],KMAP=[0,1,1,2],DUR=15000;let t0=performance.now(),vis=!1,raf=0,lastK=-1;
-const CAP=[["진동 · 조임","B가 있는 쪽 손가락이 조입니다 · 검지는 오른쪽, 중지는 왼쪽"],["부르기 · 쓸기","윗면을 쓸면 B의 링이 빛나며 부릅니다"],["부르기 · 탭 두 번","탭 두 번으로도 부르고, 내 위치가 전해져 B가 다가옵니다"],["오므리기 · 연결 해제","만나면 손가락을 오므려 윗면을 덮으면 끝납니다"]];
+const CAP=[["헤어짐 · 진동 · 조임","B가 있는 쪽 손가락이 조입니다 · 검지는 오른쪽, 중지는 왼쪽"],["부르기 · 쓸기","윗면을 쓸면 B의 링이 빛나며 부릅니다"],["부르기 · 탭 두 번","탭 두 번으로도 부르고, 내 위치가 전해져 B가 다가옵니다"],["만남 후 연결 해제 · 오므리기","만나면 손가락을 오므려 윗면을 덮으면 끝납니다"]];
 const Bxy=t=>{if(t<.1){const k=ease(t/.1);return[lerp(ax+50,ax+125,k),lerp(ay-20,ay-60,k)]}if(t<.22)return[ax+125,ay-60];if(t<.28){const k=ease((t-.22)/.06);return[lerp(ax+125,ax-120,k),lerp(ay-60,ay-50,k)]}if(t<.56)return[ax-120,ay-50];if(t<.74){const k=ease((t-.58)/.16);return[lerp(ax-120,ax-34,cl(k)),lerp(ay-50,ay-22,cl(k))]}return[ax-34,ay-22]};
 const frame=now=>{const t=((now-t0)%DUR)/DUR,k=t<P[1]?0:t<P[2]?1:t<P[3]?2:3,tm=now/1000;const[bx,by]=Bxy(t);
  A.setAttribute("transform",`translate(${ax} ${ay})`);B.setAttribute("transform",`translate(${bx} ${by})`);
  Ln.setAttribute("x1",ax);Ln.setAttribute("y1",ay);Ln.setAttribute("x2",bx);Ln.setAttribute("y2",by);Ln.setAttribute("stroke-dasharray",k===2?"5 5":"");Ln.setAttribute("stroke-opacity",k===3?.15:.5);
  const dist=Math.hypot(bx-ax,by-ay)/S5*5;D.textContent=dist.toFixed(1)+"m";D.setAttribute("x",(ax+bx)/2+8);D.setAttribute("y",(ay+by)/2-8);R5.setAttribute("stroke-opacity",dist>5?.75:.3);
- if(k!==lastK){lastK=k;steps.forEach((s,j)=>s.classList.toggle("act",j===KMAP[k]));capT.textContent=CAP[k][0];capS.textContent=CAP[k][1]}
+ if(k!==lastK){lastK=k;steps.forEach((s,j)=>s.classList.toggle("act",j===KMAP[k]));if(capT){capT.textContent=CAP[k][0];capS.textContent=CAP[k][1]}}
  // side to tighten during phase 0
  let side=-1;if(k===0&&dist>5)side=bx>ax?1:0;
  const sq=side>=0?.5+.5*Math.sin(tm*9):0;
