@@ -477,3 +477,12 @@ html.mf .xp-tools{bottom:clamp(20px,28.8px,40px)!important}
 html.mf .lx.watch:after{top:calc(clamp(20px,25.92px,36px) + 30px)!important}
 html.mf .lx.watch:before{top:calc(clamp(20px,25.92px,36px) + 30px + 13px)!important}
 html.mf .lx,html.mf .vsc-st,html.mf .film{min-height:0!important}
+/* 제품 소개: 카드+애니메이션 한 화면에 */
+.ovx3 .ovx-t{padding:16px 18px 16px}
+.ovx3 .ovx-t>svg,.ovx3 .ovx-ic2{height:48px}
+.ovx3 .ovx-ic2 svg{height:48px}
+.ovx3 .ovx-l{margin-top:10px}
+.ovx3 .ovx-f{margin-top:8px}
+.ovv{margin-top:16px;padding:16px 20px;align-items:center}
+.ovv>svg,.ovv-ring svg{max-height:min(calc(100svh - 420px),300px);width:100%;height:auto;margin:0 auto}
+html.mf .ovv>svg,html.mf .ovv-ring svg{max-height:300px}
