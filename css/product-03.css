@@ -446,37 +446,6 @@ html{scrollbar-color:auto;scrollbar-width:auto}
 ::-webkit-scrollbar-corner{background:#3f3b4a}
 @supports (-moz-appearance:none){html{scrollbar-color:#7d7495 #3f3b4a;scrollbar-width:thin}}
 
-/* mobile: desktop proportions (vh = 720px screen) */
-html.mf .st-r{padding:28.8px 0 100.8px 34px!important}
-html.mf .st-i{min-height:403.2px!important}
-html.mf .st-i{min-height:460.8px!important}
-html.mf .film{height:calc(720px - 65px)!important;height:calc(720px - 65px)!important}
-html.mf .film-t{top:clamp(28px,43.2px,64px)!important}
-html.mf .film .fbtn{bottom:clamp(24px,61.2px,96px)!important}
-html.mf .stage:fullscreen{height:720px!important}
-html.mf .st-i{min-height:460.8px!important}
-html.mf .vsc{height:var(--sh,4320px)!important}
-html.mf .vsc-st{height:calc(720px - var(--hd,65px))!important;height:calc(720px - var(--hd,65px))!important}
-html.mf .lx{height:calc(720px - var(--lxhd,65px))!important}
-html.mf .lx-tl{top:clamp(20px,25.92px,36px)!important}
-html.mf .lx-tr{top:clamp(20px,25.92px,36px)!important}
-html.mf .lx-msg{top:clamp(76px,86.4px,120px)!important}
-html.mf .lx-tm{top:clamp(18px,24.48px,34px)!important}
-html.mf .lx-ring{bottom:clamp(20px,28.8px,40px)!important}
-html.mf .lx-skip{bottom:clamp(18px,24.48px,32px)!important}
-html.mf .lx-steps{bottom:clamp(18px,24.48px,32px)!important}
-html.mf .lx.play .lx-steps{top:clamp(64px,64.8px,88px)!important}
-html.mf .lx .lx-how,html.mf .lx.play .lx-how,html.mf .lx .lx-how.poke{top:calc(clamp(20px,25.92px,36px) + 30px)!important}
-html.mf .xp{height:2736px!important}
-html.mf .xp-stage{height:720px!important;height:720px!important}
-html.mf .xp-hd{top:clamp(88px,100.8px,140px)!important}
-html.mf .xp-ft{bottom:clamp(24px,36px,48px)!important}
-html.mf #pa-s4 .xp{height:2376px!important}
-html.mf #pa-s4 .xp-stage{height:calc(720px - 64px)!important;height:calc(720px - 64px)!important}
-html.mf .xp-tools{bottom:clamp(20px,28.8px,40px)!important}
-html.mf .lx.watch:after{top:calc(clamp(20px,25.92px,36px) + 30px)!important}
-html.mf .lx.watch:before{top:calc(clamp(20px,25.92px,36px) + 30px + 13px)!important}
-html.mf .lx,html.mf .vsc-st,html.mf .film{min-height:0!important}
 /* 제품 소개: 카드+애니메이션 한 화면에 */
 .ovx3 .ovx-t{padding:16px 18px 16px}
 .ovx3 .ovx-t>svg,.ovx3 .ovx-ic2{height:48px}
@@ -485,7 +454,6 @@ html.mf .lx,html.mf .vsc-st,html.mf .film{min-height:0!important}
 .ovx3 .ovx-f{margin-top:8px}
 .ovv{margin-top:16px;padding:16px 20px;align-items:center}
 .ovv>svg,.ovv-ring svg{max-height:min(calc(100svh - 420px),300px);width:100%;height:auto;margin:0 auto}
-html.mf .ovv>svg,html.mf .ovv-ring svg{max-height:300px}
 .pgb,#pgb{display:none!important}
 /* 스크롤바: 진행선 대신 더 잘 보이게 */
 ::-webkit-scrollbar{width:12px}
