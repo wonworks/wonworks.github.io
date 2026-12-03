@@ -493,3 +493,5 @@ html.mf .ovv>svg,html.mf .ovv-ring svg{max-height:300px}
 ::-webkit-scrollbar-thumb{background:#b3a3e6;border:3px solid #353140;min-height:64px}
 ::-webkit-scrollbar-thumb:hover{background:#d4c7fa}
 @supports (-moz-appearance:none){html{scrollbar-color:#b3a3e6 #353140}}
+@media(max-width:600px){.lx-tm{left:4.7vw!important;right:auto!important;transform:none!important;top:calc(clamp(20px,3.6vh,36px) + 24px)!important;text-align:left}}
+@media(max-width:600px){.lx.play .lx-steps{top:calc(clamp(20px,3.6vh,36px) + 74px)!important}}
