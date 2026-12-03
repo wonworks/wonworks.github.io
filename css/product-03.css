@@ -487,3 +487,9 @@ html.mf .lx,html.mf .vsc-st,html.mf .film{min-height:0!important}
 .ovv>svg,.ovv-ring svg{max-height:min(calc(100svh - 420px),300px);width:100%;height:auto;margin:0 auto}
 html.mf .ovv>svg,html.mf .ovv-ring svg{max-height:300px}
 .pgb,#pgb{display:none!important}
+/* 스크롤바: 진행선 대신 더 잘 보이게 */
+::-webkit-scrollbar{width:12px}
+::-webkit-scrollbar-track{background:#353140}
+::-webkit-scrollbar-thumb{background:#b3a3e6;border:3px solid #353140;min-height:64px}
+::-webkit-scrollbar-thumb:hover{background:#d4c7fa}
+@supports (-moz-appearance:none){html{scrollbar-color:#b3a3e6 #353140}}
