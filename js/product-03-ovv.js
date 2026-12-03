@@ -47,5 +47,5 @@ const frame=now=>{const t=((now-t0)%DUR)/DUR,k=t<P[1]?0:t<P[2]?1:t<P[3]?2:3,tm=n
  raf=vis?requestAnimationFrame(frame):0};
 steps.forEach((s,j)=>s.addEventListener("click",()=>{t0=performance.now()-P[[0,1,3][j]]*DUR-60;if(!raf){vis=!0;raf=requestAnimationFrame(frame)}}));
 if(matchMedia("(prefers-reduced-motion: reduce)").matches){frame(t0+DUR*.15);return}
-"IntersectionObserver"in window?new IntersectionObserver(e=>e.forEach(x=>{vis=x.isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(frame)}),{threshold:.2}).observe(F):(vis=!0,raf=requestAnimationFrame(frame));
+"IntersectionObserver"in window?(()=>{const on=new Set,io=new IntersectionObserver(e=>{e.forEach(x=>x.isIntersecting?on.add(x.target):on.delete(x.target));const v=on.size>0;if(v&&!vis){t0=performance.now();lastK=-1}vis=v;if(vis&&!raf)raf=requestAnimationFrame(frame)},{threshold:.35});io.observe(F);const C=document.querySelector(".ovx3");C&&io.observe(C)})():(vis=!0,raf=requestAnimationFrame(frame));
 })();
