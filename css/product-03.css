@@ -495,3 +495,5 @@ html.mf .ovv>svg,html.mf .ovv-ring svg{max-height:300px}
 @supports (-moz-appearance:none){html{scrollbar-color:#b3a3e6 #353140}}
 @media(max-width:600px){.lx-tm{left:4.7vw!important;right:auto!important;transform:none!important;top:calc(clamp(20px,3.6vh,36px) + 24px)!important;text-align:left}}
 @media(max-width:600px){.lx.play .lx-steps{top:calc(clamp(20px,3.6vh,36px) + 74px)!important}}
+/* 모바일 인트로: PC와 같은 줄바꿈·비율 */
+@media(max-width:600px){.lxo-w{padding:0 4vw!important}.lxo-c span{white-space:nowrap!important}.lxo-c{font-size:3.5vw!important}.lxo-q{font-size:7vw!important}.lxo-k{font-size:3vw!important}}
