@@ -486,3 +486,4 @@ html.mf .lx,html.mf .vsc-st,html.mf .film{min-height:0!important}
 .ovv{margin-top:16px;padding:16px 20px;align-items:center}
 .ovv>svg,.ovv-ring svg{max-height:min(calc(100svh - 420px),300px);width:100%;height:auto;margin:0 auto}
 html.mf .ovv>svg,html.mf .ovv-ring svg{max-height:300px}
+.pgb,#pgb{display:none!important}
